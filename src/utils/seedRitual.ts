@@ -41,7 +41,7 @@ export function openEnvelope(state: RitualState): RitualState {
 }
 
 export function startPlantingSeed(state: RitualState): RitualState {
-  if (state.step !== 'opened') return state;
+  if (state.step !== 'sealed' && state.step !== 'opened') return state;
   return {
     ...state,
     step: 'planting',

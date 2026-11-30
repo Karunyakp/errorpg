@@ -50,3 +50,10 @@ test('Secret discovery counter tracks all three village secrets accurately', () 
   state = completeBloomImmediately(state);
   assert.deepEqual(countDiscoveries(state.discoveries), { found: 3, total: 3 });
 });
+
+test('Dragging the lost seed directly into the garden slot starts planting immediately', () => {
+  const planted = startPlantingSeed(INITIAL_RITUAL_STATE);
+  assert.equal(planted.step, 'planting');
+  assert.equal(planted.growthStage, 1);
+});
+

@@ -6,6 +6,7 @@ import {
   canSafelyGoBack,
   getLostDistanceProfile,
   suggestWayBack,
+  extractLostSeedSegment,
 } from './routing';
 
 test('classifyPath identifies valid 200 routes and genuine 404 routes', () => {
@@ -77,4 +78,22 @@ test('suggestWayBack recommends matching village destinations based on URL clues
   assert.equal(suggestWayBack('/totally-unknown-route').target, 'home');
   assert.equal(suggestWayBack('/totally-unknown-route').href, '/home');
 });
+
+test('extractLostSeedSegment extracts the final URL segment and parent trail cleanly', () => {
+  assert.deepEqual(extractLostSeedSegment('/oak'), {
+    segment: 'oak',
+    displaySegment: 'oak',
+    parentTrail: '/',
+  });
+  assert.deepEqual(extractLostSeedSegment('/garden/flowers/missing-page/'), {
+    segment: 'missing-page',
+    displaySegment: 'missing-page',
+    parentTrail: '/garden/flowers/',
+  });
+  const longSeg = extractLostSeedSegment('/woods/beyond-the-enormous-red-toadstool-hollow');
+  assert.equal(longSeg.segment, 'beyond-the-enormous-red-toadstool-hollow');
+  assert.ok(longSeg.displaySegment.endsWith('…'));
+  assert.equal(longSeg.parentTrail, '/woods/');
+});
+
 

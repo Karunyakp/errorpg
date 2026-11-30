@@ -262,3 +262,36 @@ export function suggestWayBack(rawPathname: string): WayBackSuggestion {
   };
 }
 
+export interface LostSeedSegmentInfo {
+  segment: string;
+  displaySegment: string;
+  parentTrail: string;
+}
+
+/**
+ * Extracts the final missing URL segment so the draggable Lost Seed token
+ * represents the exact wandering fragment of the visitor's URL.
+ */
+export function extractLostSeedSegment(rawPathname: string): LostSeedSegmentInfo {
+  let decoded = rawPathname || '/clover-lane';
+  try {
+    decoded = decodeURIComponent(decoded);
+  } catch {
+    // Keep raw pathname if percent-encoding is malformed
+  }
+
+  const cleaned = decoded.split('?')[0]?.split('#')[0]?.trim() || '/clover-lane';
+  const parts = cleaned.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean);
+  const segment = parts.length > 0 ? parts[parts.length - 1] : 'clover-lane';
+  const parentParts = parts.slice(0, -1);
+  const parentTrail = parentParts.length > 0 ? `/${parentParts.join('/')}/` : '/';
+  const displaySegment = segment.length > 26 ? `${segment.slice(0, 23)}…` : segment;
+
+  return {
+    segment,
+    displaySegment,
+    parentTrail,
+  };
+}
+
+

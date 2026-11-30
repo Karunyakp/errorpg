@@ -22,7 +22,7 @@ import {
 import { LostAndFoundHeader } from './LostAndFoundHeader';
 import { HeroVillageScene } from './HeroVillageScene';
 import { HelpfulNavigation } from './HelpfulNavigation';
-import { LostSeedExperience } from './LostSeedExperience';
+import { LostSeedRitual } from './LostSeedRitual';
 import { SecretDiscovery } from './SecretDiscovery';
 
 interface NotFoundExperienceProps {
@@ -147,7 +147,8 @@ export const NotFoundExperience: React.FC<NotFoundExperienceProps> = ({
           onEnter3DVillage={onEnter3DVillage}
         />
 
-        <LostSeedExperience
+        <LostSeedRitual
+          requestedPath={requestedPath}
           parcel={parcel}
           ritual={ritual}
           onOpenLetter={handleOpenLetter}
