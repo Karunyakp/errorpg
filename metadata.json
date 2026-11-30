@@ -1,0 +1,6 @@
+{
+  "name": "Mallow's Missing Garden",
+  "description": "Somewhere between lost and found, a little magic grows. A hand-painted watercolor storybook HTTP 404 experience featuring Mallow the village mouse, an interactive lost seed ritual, hidden garden discoveries, and a 3D miniature village.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

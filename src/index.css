@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --color-butter-cream: #FFF1CB;
+  --color-apricot-pink: #F8C9BA;
+  --color-strawberry-ink: #592A35;
+  --color-muted-rose: #B87579;
+  --color-sage-green: #A9B69A;
+  --color-warm-ivory: #FFF9EC;
+  --color-dusty-blue: #C8D8D9;
+
+  --font-serif: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-hand: "Caveat", cursive;
+}
+
+@layer base {
+  html {
+    background-color: #FFF9EC;
+    color: #592A35;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #FFF9EC;
+    background-image:
+      radial-gradient(circle at 14% 8%, rgba(255, 241, 203, 0.72), transparent 44%),
+      radial-gradient(circle at 88% 12%, rgba(200, 216, 217, 0.34), transparent 42%),
+      radial-gradient(circle at 50% 100%, rgba(248, 201, 186, 0.22), transparent 48%);
+    color: #592A35;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  /* Accessible visible focus rings across all interactive elements */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2.5px solid #592A35;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Subtle handmade watercolor paper grain texture using inline SVG data URI */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.038'/%3E%3C/svg%3E");
+}
+
+/* Soft storybook deckle frame for watercolor plates */
+.storybook-plate {
+  box-shadow:
+    0 18px 40px -22px rgba(89, 42, 53, 0.22),
+    0 2px 6px rgba(89, 42, 53, 0.06);
+}
+
+/* Gentle floating pollen animation (compositor-only, respects reduced motion) */
+@keyframes floatMote {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(6px, -14px, 0);
+    opacity: 0.85;
+  }
+}
+
+@keyframes gentleSway {
+  0%, 100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes stampSettle {
+  0% {
+    transform: scale(1.18) rotate(-8deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(0.97) rotate(-4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-4deg);
+    opacity: 1;
+  }
+}
+
+.animate-float-mote {
+  animation: floatMote 6.5s ease-in-out infinite;
+}
+
+.animate-gentle-sway {
+  animation: gentleSway 5.5s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-stamp-settle {
+  animation: stampSettle 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-mote,
+  .animate-gentle-sway,
+  .animate-stamp-settle {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
