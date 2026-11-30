@@ -25,6 +25,13 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          // Generate dist/404.html so static hosts (e.g. Vercel) serve the custom
+          // React 404 experience with a genuine HTTP 404 status on unmatched routes.
+          const distIndex = path.join(distDir, 'index.html');
+          const distNotFound = path.join(distDir, '404.html');
+          if (fs.existsSync(distIndex)) {
+            fs.copyFileSync(distIndex, distNotFound);
+          }
         },
       },
     ],

@@ -1,0 +1,10 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/home", "destination": "/index.html" },
+    { "source": "/home/", "destination": "/index.html" },
+    { "source": "/village-3d", "destination": "/index.html" },
+    { "source": "/village-3d/", "destination": "/index.html" }
+  ]
+}
