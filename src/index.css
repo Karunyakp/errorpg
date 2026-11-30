@@ -99,6 +99,166 @@
   }
 }
 
+@keyframes kenBurnsDrift {
+  0%, 100% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+@keyframes petalDrift {
+  0% {
+    transform: translate3d(0, -10%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(42px, 110vh, 0) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@keyframes storyPageInNext {
+  0% {
+    opacity: 0;
+    transform: translate3d(26px, 4px, 0) scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes storyPageInPrev {
+  0% {
+    opacity: 0;
+    transform: translate3d(-26px, 4px, 0) scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes storyFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes storyPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes storybookReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes fireflyFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0.25;
+  }
+  35% {
+    transform: translate3d(14px, -18px, 0) scale(1.15);
+    opacity: 0.9;
+  }
+  70% {
+    transform: translate3d(-10px, -28px, 0) scale(0.95);
+    opacity: 0.55;
+  }
+}
+
+@keyframes quillCaret {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes basketHop {
+  0% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+  40% {
+    transform: translate3d(-50%, -8px, 0) scale(1.06, 0.96);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+}
+
+@keyframes catchFloatUp {
+  0% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -34px, 0) scale(1.15);
+  }
+}
+
+@keyframes meadowWiggle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-4px, 0, 0);
+  }
+  75% {
+    transform: translate3d(4px, 0, 0);
+  }
+}
+
+@keyframes lanternWarmth {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.82;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes soundBar {
+  0%, 100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
 .animate-float-mote {
   animation: floatMote 6.5s ease-in-out infinite;
 }
@@ -112,13 +272,87 @@
   animation: stampSettle 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+.animate-ken-burns {
+  animation: kenBurnsDrift 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-petal-drift {
+  animation: petalDrift 16s linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-firefly-float {
+  animation: fireflyFloat 8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-page-turn-next {
+  animation: storyPageInNext 0.44s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-page-turn-prev {
+  animation: storyPageInPrev 0.44s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-story-fade-up {
+  animation: storyFadeUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-story-pop {
+  animation: storyPop 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-storybook-reveal {
+  animation: storybookReveal 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-quill-caret {
+  animation: quillCaret 0.9s steps(2, start) infinite;
+}
+
+.animate-basket-hop {
+  animation: basketHop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-catch-pop {
+  animation: catchFloatUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-meadow-wiggle {
+  animation: meadowWiggle 0.28s ease-in-out;
+}
+
+.animate-lantern-warmth {
+  animation: lanternWarmth 3.2s ease-in-out infinite;
+}
+
+.animate-sound-bar {
+  animation: soundBar 1.1s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .animate-float-mote,
   .animate-gentle-sway,
-  .animate-stamp-settle {
+  .animate-stamp-settle,
+  .animate-ken-burns,
+  .animate-petal-drift,
+  .animate-firefly-float,
+  .animate-page-turn-next,
+  .animate-page-turn-prev,
+  .animate-story-fade-up,
+  .animate-story-pop,
+  .animate-storybook-reveal,
+  .animate-quill-caret,
+  .animate-basket-hop,
+  .animate-catch-pop,
+  .animate-meadow-wiggle,
+  .animate-lantern-warmth,
+  .animate-sound-bar {
     animation: none !important;
   }
   *, *::before, *::after {
